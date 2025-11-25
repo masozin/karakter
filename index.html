@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survei Penguatan Karakter - SD Negeri 01 Totorejo</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Hide scrollbar for Chrome, Safari and Opera */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        /* Hide scrollbar for IE, Edge and Firefox */
+        .no-scrollbar {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800">
+
+    <!-- Decorative Background -->
+    <div class="absolute top-0 left-0 w-full h-64 bg-gradient-to-br from-blue-600 to-indigo-800 rounded-b-[3rem] shadow-lg z-0"></div>
+
+    <div class="relative z-10 max-w-2xl mx-auto px-4 pt-12 pb-10">
+        
+        <!-- Header Section -->
+        <header class="flex flex-col items-center mb-8 text-center space-y-4">
+            <div class="bg-white p-4 rounded-full shadow-xl ring-4 ring-blue-200">
+                <!-- Logo Image with Fallback -->
+                <img 
+                    id="school-logo"
+                    src="./logo.png" 
+                    alt="Logo SD Negeri 01 Totorejo" 
+                    class="w-24 h-24 object-contain"
+                    onerror="handleImageError(this)"
+                >
+                <!-- Fallback Icon (Hidden by default) -->
+                <i id="fallback-icon" data-lucide="school" class="w-24 h-24 text-blue-600 hidden"></i>
+            </div>
+            <div class="bg-white/95 backdrop-blur-sm px-6 py-4 rounded-2xl shadow-md border border-slate-100">
+                <h1 class="text-xl md:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-700 to-indigo-700 uppercase tracking-wide">
+                    Survei Penguatan Karakter
+                </h1>
+                <p class="text-slate-600 font-medium mt-1">
+                    SD Negeri 01 Totorejo Tahun 2025
+                </p>
+            </div>
+        </header>
+
+        <!-- Search & Filter -->
+        <div class="sticky top-4 z-20 space-y-3 mb-8">
+            <div class="relative shadow-md rounded-xl">
+                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                    <i data-lucide="search" class="h-5 w-5 text-gray-400"></i>
+                </div>
+                <input
+                    type="text"
+                    id="search-input"
+                    class="block w-full pl-10 pr-3 py-4 border-none rounded-xl leading-5 bg-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
+                    placeholder="Cari nama siswa..."
+                />
+            </div>
+
+            <!-- Quick Filter Tabs -->
+            <div id="filter-tabs" class="flex space-x-2 overflow-x-auto pb-2 no-scrollbar">
+                <!-- Tabs will be injected here by JS -->
+            </div>
+        </div>
+
+        <!-- Content Lists Container -->
+        <div id="student-list-container" class="space-y-6">
+            <!-- Student groups will be injected here by JS -->
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 text-center text-slate-500 text-sm pb-6">
+            <p>© 2025 SD Negeri 01 Totorejo.</p>
+            <p class="text-xs mt-1 opacity-75">Semua data survei tersimpan secara aman.</p>
+        </footer>
+
+    </div>
+
+    <script>
+        // Data Siswa
+        const studentData = [
+            {
+            className: "Kelas 1",
+            students: [
+                { name: "ADIVA ARSYILA SAVINA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ADIVA+ARSYILA+SAVINA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3188713165&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "AFKARINA DIYANATUL FAKHIROH", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=AFKARINA+DIYANATUL+FAKHIROH&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3184220731&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ARSY ZHARA RENATA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ARSY+ZHARA+RENATA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3199404537&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ARYA AZAKI PRADANA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ARYA+AZAKI+PRADANA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3188740920&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "KEYSA RAVANIA AZZURA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=KEYSA+RAVANIA+AZZURA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3193776829&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "KINARA ARHETA SAPUTRI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=KINARA+ARHETA+SAPUTRI&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3199855052&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "KIRANIA KARA LIA LESTARI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=KIRANIA+KARA+LIA+LESTARI&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3191815157&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "MIKHAYLA NITATAHLYA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=MIKHAYLA+NITATAHLYA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3185804857&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "MUHAMMAD AHKAM MUROHMAN", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=MUHAMMAD+AHKAM+MUROHMAN&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3198404362&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "TANIA RETHA ANGGRAINI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=TANIA+RETHA+ANGGRAINI&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3191705261&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" }
+            ]
+            },
+            {
+            className: "Kelas 2",
+            students: [
+                { name: "AHMAD FARIZ MAULANA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=AHMAD+FARIZ+MAULANA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3180296370&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "AHMAD MUDARIS AL FARUQ", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=AHMAD+MUDARIS+AL+FARUQ&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3174768097&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "Ahmad Yufirmansah Putra", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=Ahmad+Yufirmansah+Putra&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3173330467&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ARUM ARISTYA RAVANDA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ARUM+ARISTYA+RAVANDA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3181474896&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "CHAEERILY ZHULAIKA AHMAD", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=CHAEERILY+ZHULAIKA+AHMAD&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3188261754&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "DARA SAFIRA PUTRI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=DARA+SAFIRA+PUTRI&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3183819429&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "DELON FABRIAN", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=DELON+FABRIAN&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3187938929&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "MUCHAMMAD ROFIQUL ABROR", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=MUCHAMMAD+ROFIQUL+ABROR&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3185909604&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "RANA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=RANA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3172480285&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "REVAN CASFANDI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=REVAN+CASFANDI&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3179691023&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" }
+            ]
+            },
+            {
+            className: "Kelas 3",
+            students: [
+                { name: "AHMAD AL HABZSYI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=AHMAD+AL+HABZSYI&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3162358199&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ALVERO KHENZO LUHORO", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ALVERO+KHENZO+LUHORO&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Kristen&entry.1842700653=3179371309&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ARYA PANGESTU", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ARYA+PANGESTU&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3153496783&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "RANI DEVITA ANGRRAINI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=RANI+DEVITA+ANGRRAINI&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3160043818&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "RESTU NURHAFIZH", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=RESTU+NURHAFIZH&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3175187448&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ULINNUHA MUYASSAROH", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ULINNUHA+MUYASSAROH&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3178029291&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" }
+            ]
+            },
+            {
+            className: "Kelas 4",
+            students: [
+                { name: "ELVIRA DEWI SARTIKA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=ELVIRA+DEWI+SARTIKA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3161024936&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "FAISAL ARPANI", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=FAISAL+ARPANI&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3163051566&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "FIRMAS WIJAYA SAPUTRA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=FIRMAS+WIJAYA+SAPUTRA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3163880187&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "MAULANA YUSUF FADILA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=MAULANA+YUSUF+FADILA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3153285036&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "RAHMAD PRATAMA", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=RAHMAD+PRATAMA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3186659535&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "RIDHO FERNANDO", link: "https://docs.google.com/forms/d/e/1FAIpQLSdQNmDyIl8NRJZkslTDJu6eIG1v6tsrYq5sfQuhlIF2UHsxYg/viewform?usp=sf_link&entry.91861699=RIDHO+FERNANDO&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3168471154&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" }
+            ]
+            },
+            {
+            className: "Kelas 5",
+            students: [
+                { name: "ANIN DITAZULFA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=ANIN+DITAZULFA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=0156666618&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "BAYU SATRYA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=BAYU+SATRYA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3147084133&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "BRILLYAN RAHEL JUNIARTA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=BRILLYAN+RAHEL+JUNIARTA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3159507401&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "DAUNA SALSABILA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=DAUNA+SALSABILA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3154895584&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "INJI SOLEKAH", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=INJI+SOLEKAH&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3144325143&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "MONA ELSYFA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=MONA+ELSYFA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3140029788&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "PUJA RAHAYU", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=PUJA+RAHAYU&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3146877121&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" }
+            ]
+            },
+            {
+            className: "Kelas 6",
+            students: [
+                { name: "ASYFA RIQQAH INAYAH", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=ASYFA+RIQQAH+INAYAH&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3142883032&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "ENJEL EGI NAYLA IRSYADA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=ENJEL+EGI+NAYLA+IRSYADA&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3139988679&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "FERDIANSAH", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=FERDIANSAH&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3147266323&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "NADA SAPUTRA", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=NADA+SAPUTRA&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=3139567877&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "NISMARA RAHMA WATI", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=NISMARA+RAHMA+WATI&entry.851575806=10606179&entry.664715575=Perempuan&entry.1823044574=Islam&entry.1842700653=3145668246&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" },
+                { name: "VINO APRIYANTO", link: "https://docs.google.com/forms/d/e/1FAIpQLSeMI3B-L0YHJUV8aSjKPkL8OV7p4o5iEwGeB0VcrX1GLjASSg/viewform?usp=sf_link&entry.91861699=VINO+APRIYANTO&entry.851575806=10606179&entry.664715575=Laki-laki&entry.1823044574=Islam&entry.1842700653=0114951755&entry.1775251487=Kab.+Ogan+Komering+Ulu+Timur+-+Prov.+Sumatera+Selatan" }
+            ]
+            }
+        ];
+
+        // State variables
+        let searchTerm = '';
+        let activeClass = 'all';
+
+        // Elements
+        const studentListContainer = document.getElementById('student-list-container');
+        const filterTabsContainer = document.getElementById('filter-tabs');
+        const searchInput = document.getElementById('search-input');
+
+        // Initial Render
+        function init() {
+            renderTabs();
+            renderList();
+            lucide.createIcons();
+        }
+
+        // Render Filter Tabs
+        function renderTabs() {
+            const tabs = ['all', ...studentData.map(group => group.className)];
+            
+            filterTabsContainer.innerHTML = tabs.map(tab => {
+                const isActive = activeClass === tab;
+                const label = tab === 'all' ? 'Semua' : tab;
+                const activeClasses = 'bg-blue-600 text-white shadow-md';
+                const inactiveClasses = 'bg-white text-slate-600 hover:bg-slate-100';
+
+                return `
+                    <button 
+                        onclick="setActiveClass('${tab}')"
+                        class="px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap transition-colors ${isActive ? activeClasses : inactiveClasses}"
+                    >
+                        ${label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // Update Active Class and Re-render
+        window.setActiveClass = function(className) {
+            activeClass = className;
+            renderTabs();
+            renderList();
+            lucide.createIcons();
+        }
+
+        // Search Handler
+        searchInput.addEventListener('input', (e) => {
+            searchTerm = e.target.value;
+            renderList();
+            lucide.createIcons();
+        });
+
+        // Render Student List
+        function renderList() {
+            studentListContainer.innerHTML = '';
+
+            const filteredData = studentData.map(group => {
+                // Filter by Class
+                if (activeClass !== 'all' && group.className !== activeClass) return null;
+
+                // Filter by Name
+                const filteredStudents = group.students.filter(student => 
+                    student.name.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+
+                if (filteredStudents.length === 0) return null;
+
+                return { ...group, students: filteredStudents };
+            }).filter(Boolean);
+
+            if (filteredData.length > 0) {
+                filteredData.forEach(group => {
+                    const groupHtml = `
+                        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden animate-fade-in-up">
+                            <!-- Class Header -->
+                            <div class="bg-slate-50 px-6 py-3 border-b border-slate-100 flex items-center justify-between">
+                                <div class="flex items-center space-x-2">
+                                    <i data-lucide="book-open" class="w-5 h-5 text-blue-600"></i>
+                                    <h2 class="text-lg font-bold text-slate-700">${group.className}</h2>
+                                </div>
+                                <span class="text-xs font-semibold bg-blue-100 text-blue-700 px-2 py-1 rounded-md">
+                                    ${group.students.length} Siswa
+                                </span>
+                            </div>
+
+                            <!-- Students List -->
+                            <div class="p-4 space-y-3">
+                                ${group.students.map(student => `
+                                    <a
+                                        href="${student.link}"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="group flex items-center justify-between p-4 rounded-xl border border-slate-200 bg-white hover:border-blue-400 hover:shadow-md hover:bg-blue-50 transition-all duration-200 cursor-pointer"
+                                    >
+                                        <span class="font-medium text-slate-700 group-hover:text-blue-700 text-sm md:text-base">
+                                            ${student.name}
+                                        </span>
+                                        <i data-lucide="external-link" class="w-4 h-4 text-slate-400 group-hover:text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity"></i>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                    studentListContainer.insertAdjacentHTML('beforeend', groupHtml);
+                });
+            } else {
+                studentListContainer.innerHTML = `
+                    <div class="text-center py-12 bg-white rounded-2xl shadow-sm border border-slate-100">
+                        <p class="text-slate-500 font-medium">Tidak ada siswa ditemukan dengan nama "${searchTerm}"</p>
+                        <button 
+                            onclick="resetSearch()" 
+                            class="mt-2 text-blue-600 font-semibold hover:underline"
+                        >
+                            Reset pencarian
+                        </button>
+                    </div>
+                `;
+            }
+        }
+
+        // Reset Search Helper
+        window.resetSearch = function() {
+            searchTerm = '';
+            searchInput.value = '';
+            renderList();
+            lucide.createIcons();
+        }
+
+        // Image Error Handler
+        window.handleImageError = function(img) {
+            img.style.display = 'none';
+            document.getElementById('fallback-icon').classList.remove('hidden');
+        }
+
+        // Initialize App
+        init();
+
+    </script>
+</body>
+</html>
